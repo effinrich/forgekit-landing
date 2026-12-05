@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { usePageTracking } from './analytics'
 import { MainLayout } from './layouts/MainLayout'
 
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })))
@@ -14,11 +15,12 @@ const Privacy = lazy(() => import('./pages/Privacy').then(m => ({ default: m.Pri
 const Terms = lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })))
 const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })))
 
-export function App() {
+function AppRoutes() {
+  usePageTracking()
+
   return (
-    <BrowserRouter>
-      <Suspense fallback={null}>
-        <Routes>
+    <Suspense fallback={null}>
+      <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/packages" element={<Packages />} />
@@ -32,8 +34,15 @@ export function App() {
           <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Route>
-        </Routes>
-      </Suspense>
+      </Routes>
+    </Suspense>
+  )
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

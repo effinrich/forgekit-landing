@@ -38,10 +38,10 @@ export function Privacy() {
             What is collected
           </Heading>
           <Text>
-            Basic, aggregated page-visit analytics via Vercel Speed Insights (page load performance, no
-            cross-site tracking, no cookies used for advertising). If you email us or message us on Discord or X,
-            we see whatever you send through that platform — governed by that platform&apos;s own privacy policy,
-            not ours.
+            Basic, aggregated page-visit analytics via Google Analytics (page paths and traffic sources) and
+            Vercel Speed Insights (page load performance). No advertising cookies are set by this site. If you
+            email us or message us on Discord or X, we see whatever you send through that platform — governed by
+            that platform&apos;s own privacy policy, not ours.
           </Text>
 
           <Heading as="h2" fontSize="lg" color="white" pt={4}>
