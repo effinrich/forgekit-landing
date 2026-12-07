@@ -44,7 +44,7 @@ export const Header = forwardRef<HTMLDivElement, HeaderProps>(
             </Link>
 
             {/* Navigation */}
-            <HStack spacing={8} display={{ base: 'none', md: 'flex' }}>
+            <HStack spacing={2} display={{ base: 'none', md: 'flex' }}>
               {links.map((link, index) => (
                 <Link
                   key={index}
@@ -52,8 +52,19 @@ export const Header = forwardRef<HTMLDivElement, HeaderProps>(
                   color="slate.400"
                   fontSize="sm"
                   fontWeight="500"
+                  display="inline-flex"
+                  alignItems="center"
+                  minH="44px"
+                  px={3}
                   _hover={{ color: 'white' }}
-                  transition="color 0.2s"
+                  _focusVisible={{
+                    color: 'white',
+                    outline: '2px solid',
+                    outlineColor: 'brand.400',
+                    outlineOffset: '2px',
+                  }}
+                  transitionProperty="color"
+                  transitionDuration="0.2s"
                 >
                   {link.label}
                 </Link>
@@ -61,11 +72,7 @@ export const Header = forwardRef<HTMLDivElement, HeaderProps>(
             </HStack>
 
             {/* CTA */}
-            <Button
-              size="sm"
-              variant="solid"
-              onClick={onCtaClick}
-            >
+            <Button size="md" variant="solid" onClick={onCtaClick} minH="44px">
               {ctaText}
             </Button>
           </HStack>
