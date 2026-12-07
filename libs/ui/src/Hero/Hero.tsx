@@ -76,15 +76,15 @@ export const Hero = forwardRef<HTMLDivElement, HeroProps>(
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.3), transparent)',
+              'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(246, 90, 26, 0.22), transparent)',
           }}
         />
 
-        {/* Animated grid pattern */}
+        {/* Subtle grid pattern */}
         <Box
           position="absolute"
           inset={0}
-          backgroundImage="linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px)"
+          backgroundImage="linear-gradient(rgba(246, 90, 26, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(246, 90, 26, 0.04) 1px, transparent 1px)"
           backgroundSize="60px 60px"
           opacity={0.5}
         />

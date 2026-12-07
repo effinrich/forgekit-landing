@@ -59,7 +59,7 @@ export const CTA = forwardRef<HTMLDivElement, CTAProps>(
         <Box
           position="absolute"
           inset={0}
-          bg="linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%)"
+          bg="linear-gradient(135deg, rgba(246, 90, 26, 0.12) 0%, rgba(255, 122, 56, 0.08) 100%)"
         />
 
         {/* Border gradient effect */}
@@ -69,7 +69,7 @@ export const CTA = forwardRef<HTMLDivElement, CTAProps>(
           left={0}
           right={0}
           height="1px"
-          bg="linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), transparent)"
+          bg="linear-gradient(90deg, transparent, rgba(246, 90, 26, 0.5), transparent)"
         />
         <Box
           position="absolute"
@@ -77,7 +77,7 @@ export const CTA = forwardRef<HTMLDivElement, CTAProps>(
           left={0}
           right={0}
           height="1px"
-          bg="linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.5), transparent)"
+          bg="linear-gradient(90deg, transparent, rgba(255, 122, 56, 0.45), transparent)"
         />
 
         <Container size="lg" position="relative" zIndex={1}>

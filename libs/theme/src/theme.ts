@@ -14,11 +14,7 @@ export const theme = extendTheme({
     success: colors.success,
     slate: colors.slate,
   },
-  fonts: {
-    heading: '"Cal Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", "Fira Code", Consolas, monospace',
-  },
+  fonts,
   fontSizes,
   space,
   radii,
@@ -27,10 +23,16 @@ export const theme = extendTheme({
       'html, body': {
         bg: 'slate.950',
         color: 'slate.100',
+        overflowX: 'clip',
       },
       '::selection': {
         bg: 'brand.500',
         color: 'white',
+      },
+      '*:focus-visible': {
+        outline: '2px solid',
+        outlineColor: 'brand.400',
+        outlineOffset: '2px',
       },
     },
   },
@@ -38,36 +40,48 @@ export const theme = extendTheme({
     Button: {
       baseStyle: {
         fontWeight: '600',
-        borderRadius: 'lg',
+        borderRadius: 'md',
+        _focusVisible: {
+          boxShadow: '0 0 0 3px var(--chakra-colors-brand-400)',
+          outline: 'none',
+        },
+        _disabled: {
+          opacity: 0.5,
+          cursor: 'not-allowed',
+        },
       },
       variants: {
         solid: {
           bg: 'brand.500',
           color: 'white',
           _hover: {
-            bg: 'brand.600',
+            bg: 'brand.400',
             transform: 'translateY(-2px)',
-            boxShadow: '0 10px 40px -10px rgba(139, 92, 246, 0.5)',
+            boxShadow: '0 10px 40px -10px rgba(246, 90, 26, 0.45)',
           },
           _active: {
-            bg: 'brand.700',
+            bg: 'brand.600',
             transform: 'translateY(0)',
           },
-          transition: 'all 0.2s ease',
+          transitionProperty: 'background-color, transform, box-shadow',
+          transitionDuration: '0.2s',
+          transitionTimingFunction: 'ease-out',
         },
         accent: {
-          bg: 'accent.500',
+          bg: 'brand.500',
           color: 'white',
           _hover: {
-            bg: 'accent.600',
+            bg: 'brand.400',
             transform: 'translateY(-2px)',
-            boxShadow: '0 10px 40px -10px rgba(249, 115, 22, 0.5)',
+            boxShadow: '0 10px 40px -10px rgba(246, 90, 26, 0.45)',
           },
           _active: {
-            bg: 'accent.700',
+            bg: 'brand.600',
             transform: 'translateY(0)',
           },
-          transition: 'all 0.2s ease',
+          transitionProperty: 'background-color, transform, box-shadow',
+          transitionDuration: '0.2s',
+          transitionTimingFunction: 'ease-out',
         },
         outline: {
           borderColor: 'brand.500',
@@ -77,7 +91,9 @@ export const theme = extendTheme({
             color: 'white',
             transform: 'translateY(-2px)',
           },
-          transition: 'all 0.2s ease',
+          transitionProperty: 'background-color, color, transform',
+          transitionDuration: '0.2s',
+          transitionTimingFunction: 'ease-out',
         },
         ghost: {
           color: 'slate.300',

@@ -7,9 +7,9 @@ export interface GradientTextProps extends TextProps {
 }
 
 const gradients = {
-  primary: 'linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #6d28d9 100%)',
-  accent: 'linear-gradient(135deg, #fb923c 0%, #f97316 50%, #ea580c 100%)',
-  rainbow: 'linear-gradient(135deg, #8b5cf6 0%, #f97316 50%, #14b8a6 100%)',
+  primary: 'linear-gradient(135deg, #FF7A38 0%, #F65A1A 50%, #E04A0F 100%)',
+  accent: 'linear-gradient(135deg, #FF9A6B 0%, #FF7A38 50%, #F65A1A 100%)',
+  rainbow: 'linear-gradient(135deg, #F65A1A 0%, #FF7A38 50%, #4FB477 100%)',
 }
 
 /**
