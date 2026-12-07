@@ -96,42 +96,42 @@ const features = [
     title: 'Model Context Protocol',
     description:
       'A real MCP server for Storybook: story generation, component analysis, validation, and tools your editor can call — the same ideas as the forgekit-storybook-mcp README.',
-    accentColor: '#8b5cf6',
+    accentColor: '#F65A1A',
   },
   {
     icon: <StorybookIcon />,
     title: 'Stories, tests, docs',
     description:
       'Auto-sync on startup, templates, Vitest and Playwright-oriented output, MDX docs, and Figma Code Connect — all MIT, no feature gates.',
-    accentColor: '#f97316',
+    accentColor: '#FF7A38',
   },
   {
     icon: <CodeIcon />,
     title: 'Framework-aware',
     description:
       'Auto-detects Chakra UI, shadcn/ui, Tamagui, and Gluestack UI. Any React project works; unrecognized setups get sensible vanilla defaults.',
-    accentColor: '#14b8a6',
+    accentColor: '#E04A0F',
   },
   {
     icon: <FigmaIcon />,
     title: 'Figma in the loop',
     description:
       'Connect designs to code with Code Connect and the broader ForgeKit story — from file to components without reinventing your design system.',
-    accentColor: '#8b5cf6',
+    accentColor: '#F65A1A',
   },
   {
     icon: <SyncIcon />,
     title: 'Live sync',
     description:
       'Watch component folders, debounced rescans, and periodic catch-up so your stories stay aligned as files change.',
-    accentColor: '#14b8a6',
+    accentColor: '#FF7A38',
   },
   {
     icon: <RocketIcon />,
     title: 'ForgeKit + npm',
     description:
       'ForgeKit is the Nx / app / UI / Storybook generator suite. The package is forgekit-storybook-mcp because @forgekit on npm was taken — fully standalone, install with npm.',
-    accentColor: '#f97316',
+    accentColor: '#E04A0F',
   },
 ]
 
