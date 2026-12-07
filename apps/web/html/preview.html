@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forge — Industrial dark design system</title>
+  <link rel="stylesheet" href="../css/system.css" />
+  <style>
+    :root {
+      --page-gutter: 32px;
+      --page-max: 1280px;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 600px at 80% -10%, rgba(246, 90, 26, 0.08), transparent 60%),
+        radial-gradient(700px 500px at -5% 30%, rgba(246, 90, 26, 0.04), transparent 65%),
+        var(--color-ink);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 var(--page-gutter);
+    }
+
+    /* ============ TOP BAR ============ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-text);
+    }
+
+    .brand__mark {
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--color-ember);
+      color: var(--color-ink);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav a {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: color 120ms ease;
+    }
+
+    .nav a:hover,
+    .nav a.is-active {
+      color: var(--color-text);
+    }
+
+    .nav a.is-active {
+      position: relative;
+    }
+
+    .nav a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -26px;
+      height: 2px;
+      background: var(--color-ember);
+    }
+
+    .topbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 56px;
+      padding: 112px 0 96px;
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+      align-items: center;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: 104px;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      color: var(--color-text);
+      margin: 0 0 28px;
+    }
+
+    .hero__title .accent {
+      color: var(--color-ember);
+    }
+
+    .hero__lede {
+      max-width: 540px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--color-text-muted);
+      margin: 0 0 36px;
+    }
+
+    .hero__lede strong {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
+    .hero__actions {
+      display: inline-flex;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .hero__meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--color-border);
+      padding-top: 24px;
+      max-width: 560px;
+    }
+
+    .hero__meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 16px;
+    }
+
+    .hero__meta-cell + .hero__meta-cell {
+      border-left: 1px solid var(--color-border);
+      padding-left: 24px;
+    }
+
+    .hero__meta-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+    }
+
+    .hero__meta-num .unit {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-left: 4px;
+    }
+
+    .hero__meta-label {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    /* hero specimen */
+    .hero__specimen {
+      position: relative;
+      border: 1px solid var(--color-border);
+      background: var(--color-graphite);
+      border-radius: 4px;
+      box-shadow: var(--shadow-card);
+      padding: 36px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 360px;
+    }
+
+    .specimen-numeral {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 200px;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      color: var(--color-text);
+      margin: 0;
+    }
+
+    .specimen-numeral .glow {
+      color: var(--color-ember);
+    }
+
+    .specimen-rows {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-text-muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+      margin: 0;
+    }
+
+    .specimen-rows dt {
+      font-weight: 500;
+    }
+
+    .specimen-rows dd {
+      color: var(--color-text);
+      margin: 0;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .specimen-rows dd .accent {
+      color: var(--color-ember);
+      font-family: var(--font-mono);
+    }
+
+    /* ============ SECTIONS ============ */
+    .section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section-head {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 48px;
+    }
+
+    .section-head__title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      margin: 0;
+    }
+
+    /* ============ DASHBOARD GRID ============ */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--color-graphite);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel__bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .panel__title {
+      flex: 1;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: -0.005em;
+    }
+
+    .panel__status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      padding: 3px 8px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+    }
+
+    .panel__status--live {
+      color: var(--color-ember);
+      border-color: var(--color-ember);
+    }
+
+    .panel__status--success {
+      color: var(--color-success);
+      border-color: var(--color-success);
+    }
+
+    .panel__body {
+      padding: 24px;
+    }
+
+    .panel__chevron {
+      color: var(--color-text-muted);
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+    }
+
+    .panel__chevron:hover {
+      color: var(--color-ember);
+    }
+
+    /* Tabs */
+    .tabrow {
+      display: flex;
+      gap: 32px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 28px;
+    }
+
+    .tabrow__item {
+      position: relative;
+      padding: 14px 0;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+    }
+
+    .tabrow__item.is-active {
+      color: var(--color-text);
+    }
+
+    .tabrow__item.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--color-ember);
+    }
+
+    .tabrow__item:hover {
+      color: var(--color-text);
+    }
+
+    /* Bars chart */
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+    }
+
+    .chart-figure {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .chart-figure__unit {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    .chart-figure__delta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--color-success);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chart-eyebrow {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 180px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .chart-bars__col {
+      flex: 1;
+      background: var(--color-filament);
+      border-radius: 1px;
+      position: relative;
+      transition: background 120ms ease;
+    }
+
+    .chart-bars__col--accent {
+      background: var(--color-ember);
+    }
+
+    .chart-bars__col:hover {
+      background: var(--color-spark);
+    }
+
+    .chart-axis {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* KPI stat list */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .stat {
+      padding: 22px;
+      border: 1px solid var(--color-border);
+      border-left: 0;
+      border-top: 0;
+      background: var(--color-graphite);
+    }
+
+    .stat:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .stat__label {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 10px;
+    }
+
+    .stat__value {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+    }
+
+    .stat__value .unit {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-left: 4px;
+    }
+
+    .stat__delta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-success);
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat__delta--down {
+      color: var(--color-ember);
+    }
+
+    /* Side panels */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Build queue */
+    .queue {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .queue__row {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .queue__row:first-child {
+      border-top: 0;
+    }
+
+    .queue__id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .queue__name {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
+    .queue__name small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    .queue__time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .queue__pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+    }
+
+    .queue__pill--run {
+      color: var(--color-ember);
+      border-color: var(--color-ember);
+    }
+
+    .queue__pill--ok {
+      color: var(--color-success);
+      border-color: var(--color-success);
+    }
+
+    .queue__pill--fail {
+      color: var(--color-error);
+      border-color: var(--color-error);
+    }
+
+    /* ============ COMPONENT GRID ============ */
+    .components {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .comp {
+      background: var(--color-graphite);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .comp__title {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-text);
+      margin: 0;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-border);
+      letter-spacing: -0.005em;
+    }
+
+    .comp--buttons { grid-column: span 4; }
+    .comp--inputs { grid-column: span 5; }
+    .comp--toggles { grid-column: span 3; }
+    .comp--colors { grid-column: span 7; }
+    .comp--icons { grid-column: span 5; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-tight > * + * {
+      margin-top: 12px;
+    }
+
+    /* Color swatch grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .swatch-cell {
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-cell__chip {
+      height: 72px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .swatch-cell__meta {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .swatch-cell__name {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .swatch-cell__value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* Icon grid */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .icon-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text-muted);
+      background: transparent;
+      transition: all 120ms ease;
+      cursor: pointer;
+    }
+
+    .icon-cell:hover {
+      color: var(--color-ember);
+      border-color: var(--color-ember);
+    }
+
+    .icon-cell--active {
+      color: var(--color-ember);
+      border-color: var(--color-ember);
+      background: rgba(246, 90, 26, 0.08);
+    }
+
+    /* ============ CTA STRIP ============ */
+    .cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 64px 56px;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background:
+        radial-gradient(500px 280px at 100% 50%, rgba(246, 90, 26, 0.10), transparent 70%),
+        var(--color-graphite);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--color-ember);
+    }
+
+    .cta__title {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--color-text);
+      margin: 0 0 20px;
+    }
+
+    .cta__title .accent {
+      color: var(--color-ember);
+    }
+
+    .cta__body {
+      font-size: 16px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin: 0 0 28px;
+      max-width: 460px;
+    }
+
+    .cta__code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--color-ink);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 24px 28px;
+      color: var(--color-text);
+      line-height: 1.85;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .cta__code .com { color: var(--color-text-muted); }
+    .cta__code .tok { color: var(--color-ember); }
+    .cta__code .val { color: var(--color-text); }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .footer__brand {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 360px;
+    }
+
+    .footer__copy {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .footer__col h6 {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text);
+      margin: 0 0 16px;
+    }
+
+    .footer__col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer__col a {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .footer__col a:hover {
+      color: var(--color-ember);
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding: 72px 0 64px; }
+      .dashboard { grid-template-columns: 1fr; }
+      .components .comp { grid-column: span 12 !important; }
+      .cta { grid-template-columns: 1fr; padding: 48px 32px; }
+      .hero__title { font-size: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- TOPBAR -->
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <span class="brand__mark">F</span>
+        <span class="brand__name">Forge</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#" class="is-active">System</a>
+        <a href="#">Components</a>
+        <a href="#">Tokens</a>
+        <a href="#">Patterns</a>
+        <a href="#">Changelog</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="btn btn--ghost btn--sm" aria-label="Search">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+          Search
+        </button>
+        <button class="btn btn--primary btn--sm">
+          Open Studio
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1 class="hero__title">
+          Engineered<br />for the<br />
+          <span class="accent">dense_</span>shift.
+        </h1>
+        <p class="hero__lede">
+          Forge is a <strong>technical dark system</strong> for dashboards, ops consoles, and developer surfaces. Ink-black canvas, hairline grids, and a single ember accent that marks every interactive surface.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary btn--lg">
+            Compile system
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg>
+          </button>
+          <button class="btn btn--secondary btn--lg">View blueprints</button>
+        </div>
+        <dl class="hero__meta">
+          <div class="hero__meta-cell">
+            <div class="hero__meta-num">128</div>
+            <div class="hero__meta-label">Design tokens</div>
+          </div>
+          <div class="hero__meta-cell">
+            <div class="hero__meta-num">46</div>
+            <div class="hero__meta-label">Components</div>
+          </div>
+          <div class="hero__meta-cell">
+            <div class="hero__meta-num">3.2<span class="unit">kb</span></div>
+            <div class="hero__meta-label">Runtime CSS</div>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="hero__specimen" aria-label="Display type sample">
+        <div class="specimen-numeral">F<span class="glow">0</span>3</div>
+        <dl class="specimen-rows">
+          <dt>Display</dt><dd>Space Grotesk · 700</dd>
+          <dt>Body</dt><dd>Inter · 400 / 500</dd>
+          <dt>Mono</dt><dd>JetBrains Mono</dd>
+          <dt>Accent</dt><dd><span class="accent">#F65A1A</span></dd>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- DASHBOARD: Operations console -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-head__title">Operations console</h2>
+      </div>
+
+      <div class="tabrow" role="tablist">
+        <button class="tabrow__item is-active" role="tab" aria-selected="true">Overview</button>
+        <button class="tabrow__item" role="tab">Pipelines</button>
+        <button class="tabrow__item" role="tab">Telemetry</button>
+        <button class="tabrow__item" role="tab">Incidents</button>
+        <button class="tabrow__item" role="tab">Settings</button>
+      </div>
+
+      <div class="dashboard">
+        <!-- chart -->
+        <article class="panel chart-panel">
+          <header class="panel__bar">
+            <span class="panel__title">Throughput · 24h</span>
+            <span class="panel__status panel__status--live">Live</span>
+            <button class="panel__chevron" aria-label="Open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg>
+            </button>
+          </header>
+          <div class="panel__body">
+            <div class="chart-header">
+              <div>
+                <div class="chart-eyebrow">Builds per hour</div>
+                <div class="chart-figure">
+                  1,284
+                  <span class="chart-figure__unit">/hr</span>
+                  <span class="chart-figure__delta">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/></svg>
+                    +12.4%
+                  </span>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn--ghost btn--sm">24h</button>
+                <button class="btn btn--secondary btn--sm">7d</button>
+                <button class="btn btn--ghost btn--sm">30d</button>
+              </div>
+            </div>
+            <div class="chart-bars">
+              <span class="chart-bars__col" style="height:38%"></span>
+              <span class="chart-bars__col" style="height:52%"></span>
+              <span class="chart-bars__col" style="height:41%"></span>
+              <span class="chart-bars__col" style="height:64%"></span>
+              <span class="chart-bars__col" style="height:48%"></span>
+              <span class="chart-bars__col" style="height:72%"></span>
+              <span class="chart-bars__col" style="height:55%"></span>
+              <span class="chart-bars__col" style="height:60%"></span>
+              <span class="chart-bars__col" style="height:46%"></span>
+              <span class="chart-bars__col" style="height:78%"></span>
+              <span class="chart-bars__col chart-bars__col--accent" style="height:96%"></span>
+              <span class="chart-bars__col" style="height:65%"></span>
+              <span class="chart-bars__col" style="height:54%"></span>
+              <span class="chart-bars__col" style="height:43%"></span>
+              <span class="chart-bars__col" style="height:58%"></span>
+              <span class="chart-bars__col" style="height:36%"></span>
+              <span class="chart-bars__col" style="height:50%"></span>
+              <span class="chart-bars__col" style="height:62%"></span>
+            </div>
+            <div class="chart-axis">
+              <span>00:00</span>
+              <span>04:00</span>
+              <span>08:00</span>
+              <span>12:00</span>
+              <span>16:00</span>
+              <span>20:00</span>
+              <span>24:00</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- stats + queue -->
+        <div class="side-stack">
+          <article class="panel">
+            <header class="panel__bar">
+              <span class="panel__title">Plant vitals</span>
+              <span class="panel__status panel__status--success">Nominal</span>
+            </header>
+            <div class="stats">
+              <div class="stat">
+                <div class="stat__label">Uptime</div>
+                <div class="stat__value">99.984<span class="unit">%</span></div>
+                <div class="stat__delta">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6 -6l4 4l8 -8"/></svg>
+                  +0.02
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Latency p95</div>
+                <div class="stat__value">142<span class="unit">ms</span></div>
+                <div class="stat__delta stat__delta--down">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6l4 -4l8 8"/></svg>
+                  +8ms
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Error rate</div>
+                <div class="stat__value">0.03<span class="unit">%</span></div>
+                <div class="stat__delta">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6 -6l4 4l8 -8"/></svg>
+                  -0.01
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Throughput</div>
+                <div class="stat__value">8.4<span class="unit">k/s</span></div>
+                <div class="stat__delta">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6 -6l4 4l8 -8"/></svg>
+                  +6.2%
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header class="panel__bar">
+              <span class="panel__title">Build queue</span>
+              <span class="panel__status">12 active</span>
+              <button class="panel__chevron" aria-label="Filter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"/><path d="M6 12l12 0"/><path d="M9 18l6 0"/></svg>
+              </button>
+            </header>
+            <div class="queue">
+              <div class="queue__row">
+                <span class="queue__id">#2241</span>
+                <div class="queue__name">forge-core/release<small>main · 18s</small></div>
+                <span class="queue__time">12:08</span>
+                <span class="queue__pill queue__pill--run">Running</span>
+              </div>
+              <div class="queue__row">
+                <span class="queue__id">#2240</span>
+                <div class="queue__name">edge-router/staging<small>feat/ratelimit · 42s</small></div>
+                <span class="queue__time">12:06</span>
+                <span class="queue__pill queue__pill--ok">Passed</span>
+              </div>
+              <div class="queue__row">
+                <span class="queue__id">#2239</span>
+                <div class="queue__name">observer/cron<small>main · 28s</small></div>
+                <span class="queue__time">12:02</span>
+                <span class="queue__pill queue__pill--ok">Passed</span>
+              </div>
+              <div class="queue__row">
+                <span class="queue__id">#2238</span>
+                <div class="queue__name">telemetry/etl<small>hotfix/ingest · 1m 04s</small></div>
+                <span class="queue__time">11:58</span>
+                <span class="queue__pill queue__pill--fail">Failed</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS GALLERY -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-head__title">Components</h2>
+      </div>
+
+      <div class="components">
+
+        <!-- BUTTONS -->
+        <article class="comp comp--buttons">
+          <h3 class="comp__title">Actions</h3>
+          <div class="stack-tight">
+            <div class="btn-row">
+              <button class="btn btn--primary">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>
+                New build
+              </button>
+              <button class="btn btn--secondary">Secondary</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn--ghost btn--sm">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>
+                Ghost
+              </button>
+              <button class="btn btn--secondary btn--sm" disabled aria-disabled="true">Disabled</button>
+              <button class="btn btn--primary btn--icon" aria-label="Settings">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- INPUTS -->
+        <article class="comp comp--inputs">
+          <h3 class="comp__title">Form fields</h3>
+          <div class="stack-tight">
+            <div class="field">
+              <label class="field__label" for="f-pipeline">Pipeline name</label>
+              <input class="input" id="f-pipeline" type="text" value="forge-core/release" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-region">Region</label>
+              <input class="input" id="f-region" type="text" value="eu-west-2" />
+              <div class="field__hint">Mirrors automatically to us-east-1.</div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-token">API token</label>
+              <input class="input input--error" id="f-token" type="text" value="forge_pk_•••• invalid" />
+              <div class="field__hint field__hint--error">Token revoked. Regenerate to resume builds.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOGGLES / CHECKBOX -->
+        <article class="comp comp--toggles">
+          <h3 class="comp__title">Switches</h3>
+          <div class="stack-tight">
+            <label class="toggle">
+              <input type="checkbox" checked />
+              Auto-build on push
+            </label>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              Notify on failure
+            </label>
+            <label class="toggle">
+              <input type="checkbox" />
+              Mirror to S3
+            </label>
+            <div class="divider" style="margin:8px 0;"></div>
+            <label class="checkbox">
+              <input type="checkbox" checked />
+              Enable trace sampling
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" checked />
+              Retain 30d logs
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" />
+              Public visibility
+            </label>
+          </div>
+        </article>
+
+        <!-- COLORS -->
+        <article class="comp comp--colors">
+          <h3 class="comp__title">Palette</h3>
+          <div class="swatch-grid">
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#0B0B0C;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Ink</span>
+                <span class="swatch-cell__value">#0B0B0C</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#131315;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Graphite</span>
+                <span class="swatch-cell__value">#131315</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#1B1B1E;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Slate</span>
+                <span class="swatch-cell__value">#1B1B1E</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#26262A;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Filament</span>
+                <span class="swatch-cell__value">#26262A</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#F65A1A;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Ember</span>
+                <span class="swatch-cell__value">#F65A1A</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#FF7A38;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Spark</span>
+                <span class="swatch-cell__value">#FF7A38</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#F2F2F3;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Bone</span>
+                <span class="swatch-cell__value">#F2F2F3</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <div class="swatch-cell__chip" style="background:#8B8B92;"></div>
+              <div class="swatch-cell__meta">
+                <span class="swatch-cell__name">Ash</span>
+                <span class="swatch-cell__value">#8B8B92</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ICON GRID -->
+        <article class="comp comp--icons">
+          <h3 class="comp__title">Iconography</h3>
+          <div class="icon-grid">
+            <button class="icon-cell icon-cell--active" aria-label="Flame">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c2 -2.96 0 -7 -1 -8c0 3.038 -1.773 4.741 -3 6c-1.226 1.26 -2 3.24 -2 5a6 6 0 1 0 12 0c0 -1.532 -1.056 -3.94 -2 -5c-1.786 3 -2.791 3 -4 2z"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Terminal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5l-5 5"/><path d="M12 19l7 0"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Gauge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.636 19.364a9 9 0 1 1 12.728 0"/><path d="M16 9l-4 4"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Cube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.008v-8.018a1.98 1.98 0 0 0 -1 -1.717l-7 -4.008a2.016 2.016 0 0 0 -2 0l-7 4.008c-.619 .355 -1 1.01 -1 1.718v8.018c0 .709 .381 1.363 1 1.717l7 4.008a2.016 2.016 0 0 0 2 0l7 -4.008c.619 -.355 1 -1.01 1 -1.718z"/><path d="M12 22v-10"/><path d="M12 12l-8.5 -5"/><path d="M20.5 7l-8.5 5"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Bolt">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Database">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3"/><path d="M4 6v6c0 1.657 3.582 3 8 3s8 -1.343 8 -3v-6"/><path d="M4 12v6c0 1.657 3.582 3 8 3s8 -1.343 8 -3v-6"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Shield">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Bell">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Settings">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Plug">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z"/><path d="M4 20l3.5 -3.5"/><path d="M15 4l-3.5 3.5"/><path d="M20 9l-3.5 3.5"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Clock">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>
+            </button>
+            <button class="icon-cell" aria-label="Cloud">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878"/></svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="section" style="border-bottom:0;">
+      <div class="cta">
+        <div>
+          <h3 class="cta__title">Ship the <span class="accent">spec book</span>, not a slide deck.</h3>
+          <p class="cta__body">Forge ships as plain CSS, semantic HTML, and one stroked icon library. Drop it into any framework (or none), and the surface reads like a tooled instrument the moment it loads.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary btn--lg">
+              Compile system
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 6l6 6l-6 6"/></svg>
+            </button>
+            <button class="btn btn--secondary btn--lg">Read DESIGN.md</button>
+          </div>
+        </div>
+        <pre class="cta__code" aria-label="Token sample"><code><span class="com">/* tokens.css */</span>
+<span class="tok">--color-ink</span>:        <span class="val">#0B0B0C</span>;
+<span class="tok">--color-graphite</span>:   <span class="val">#131315</span>;
+<span class="tok">--color-filament</span>:   <span class="val">#26262A</span>;
+<span class="tok">--color-ember</span>:      <span class="val">#F65A1A</span>;
+<span class="tok">--color-bone</span>:       <span class="val">#F2F2F3</span>;
+
+<span class="com">/* type */</span>
+<span class="tok">--font-display</span>:     <span class="val">"Space Grotesk"</span>;
+<span class="tok">--font-body</span>:        <span class="val">"Inter"</span>;
+<span class="tok">--font-mono</span>:        <span class="val">"JetBrains Mono"</span>;
+
+<span class="com">/* shape */</span>
+<span class="tok">--radius-md</span>:        <span class="val">4px</span>;
+<span class="tok">--border-hairline</span>:  <span class="val">1px solid #26262A</span>;</code></pre>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer">
+        <div class="footer__brand">
+          <div class="brand">
+            <span class="brand__mark">F</span>
+            <span class="brand__name">Forge</span>
+          </div>
+          <p class="footer__copy">A dark, industrial design system tuned for dense technical surfaces: dashboards, ops consoles, and developer tooling.</p>
+        </div>
+        <div class="footer__col">
+          <h6>System</h6>
+          <ul>
+            <li><a href="#">Tokens</a></li>
+            <li><a href="#">Components</a></li>
+            <li><a href="#">Patterns</a></li>
+            <li><a href="#">Iconography</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h6>Resources</h6>
+          <ul>
+            <li><a href="#">Quickstart</a></li>
+            <li><a href="#">DESIGN.md</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h6>Foundry</h6>
+          <ul>
+            <li><a href="#">Studio</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

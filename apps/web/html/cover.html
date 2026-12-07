@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>Forge — Cover</title>
+  <link rel="stylesheet" href="../css/system.css" />
+  <style>
+    html, body {
+      width: 1200px;
+      height: 800px;
+      overflow: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 600px at 88% 12%, rgba(246, 90, 26, 0.18), transparent 60%),
+        radial-gradient(700px 500px at 8% 92%, rgba(246, 90, 26, 0.06), transparent 65%),
+        var(--color-ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .artboard {
+      width: 1200px;
+      height: 800px;
+      position: relative;
+      box-sizing: border-box;
+      padding: 88px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--color-text);
+    }
+
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--color-ember);
+      color: var(--color-ink);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      max-width: 920px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 240px;
+      line-height: 0.84;
+      letter-spacing: -0.05em;
+      color: var(--color-text);
+      margin: 0;
+    }
+
+    .hero__title .underscore {
+      color: var(--color-ember);
+    }
+
+    .hero__lede {
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--color-text-muted);
+      max-width: 580px;
+      margin: 0;
+    }
+
+    .hero__lede strong {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="artboard">
+    <div class="brand">
+      <span class="brand__mark">F</span>
+      <span class="brand__name">Forge</span>
+    </div>
+
+    <div class="hero">
+      <h1 class="hero__title">Forge<span class="underscore">_</span></h1>
+      <p class="hero__lede">
+        An <strong>industrial dark design system</strong> for dashboards, ops consoles, and developer surfaces. Ink-black canvas, hairline grids, a single ember accent.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
