@@ -1,10 +1,11 @@
 import { Box, Container, Heading, Link, Text, VStack } from '@chakra-ui/react'
 import { Header, Footer, Logo } from '@forgekit-landing/ui'
 import { Seo } from '../../seo/Seo'
+import { openExternal } from '../../lib/externalNav'
 import { siteNavLinks, siteFooterColumns, siteSocialLinksMeta } from '../../data/siteFooter'
 import { TwitterIcon, GitHubIcon, DiscordIcon } from '../../components/SocialIcons'
+import { UI_KIT_DOCS } from '../../seo/site'
 
-const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
 const LAST_UPDATED = 'August 2026'
 
 export function Terms() {
@@ -13,9 +14,9 @@ export function Terms() {
       <Seo title="Terms of Service" description="Terms for using forgekit.cloud and the ForgeKit open-source tools." path="/terms" />
       <Header
         links={siteNavLinks}
-        ctaText="Install on npm"
+        ctaText="Open forgekit-ui"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(UI_KIT_DOCS)
         }}
       />
 

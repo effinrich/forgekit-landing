@@ -1,11 +1,12 @@
 import { Box, Container, Heading, Link, Text, VStack } from '@chakra-ui/react'
 import { Header, Footer, Logo } from '@forgekit-landing/ui'
 import { Seo } from '../../seo/Seo'
+import { openExternal } from '../../lib/externalNav'
 import { siteNavLinks, siteFooterColumns, siteSocialLinksMeta } from '../../data/siteFooter'
 import { TwitterIcon, GitHubIcon, DiscordIcon } from '../../components/SocialIcons'
+import { GH_UI, UI_KIT_DOCS } from '../../seo/site'
 
-const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
-const ISSUES_URL = 'https://github.com/the-single-gentlemans-club/storybook-mcp/issues'
+const ISSUES_URL = `${GH_UI}/issues`
 
 export function Roadmap() {
   return (
@@ -17,9 +18,9 @@ export function Roadmap() {
       />
       <Header
         links={siteNavLinks}
-        ctaText="Install on npm"
+        ctaText="Open forgekit-ui"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(UI_KIT_DOCS)
         }}
       />
 
@@ -35,14 +36,23 @@ export function Roadmap() {
             </Text>
           </VStack>
 
-          <Box borderWidth="1px" borderColor="teal.800" borderRadius="xl" p={6} bg="whiteAlpha.50">
+          <Box borderWidth="1px" borderColor="brand.600" borderRadius="xl" p={6} bg="whiteAlpha.50">
             <Heading as="h2" fontSize="lg" color="white" mb={3}>
-              Shipped: forgekit-storybook-mcp
+              Shipped: forgekit-ui
             </Heading>
             <Text color="gray.400">
-              MIT-licensed, no feature gates. Story generation, tests, docs, sync, and Figma Code Connect are all
-              available today — see the <Link href="/changelog" color="teal.300">changelog</Link> for release
-              history.
+              Live kit at ui.forgekit.cloud — 85 components, Theme Builder, Storybook, CLI, and MCP tooling. Install
+              from npm as forgekit-ui.
+            </Text>
+          </Box>
+
+          <Box borderWidth="1px" borderColor="teal.800" borderRadius="xl" p={6} bg="whiteAlpha.50">
+            <Heading as="h2" fontSize="lg" color="white" mb={3}>
+              Shipped: agent tooling and MCP servers
+            </Heading>
+            <Text color="gray.400">
+              Agent harness, FSD skill, and MCP servers (Storybook, Figma, Radix) are on npm. Storybook MCP release
+              history is on the <Link href="/changelog" color="teal.300">changelog</Link>.
             </Text>
           </Box>
 
@@ -51,9 +61,8 @@ export function Roadmap() {
               In progress: the broader ForgeKit generator
             </Heading>
             <Text color="gray.400">
-              The Nx / app / UI / Storybook generator suite is rolling out over time — Storybook MCP was the
-              first piece to reach MIT and a stable release. No fixed dates yet; this section will update as
-              pieces actually ship, not before.
+              Nx / app scaffolding that wires the kit, Storybook, and deploy patterns together is still rolling out.
+              No fixed dates; this section updates as pieces actually ship.
             </Text>
           </Box>
 

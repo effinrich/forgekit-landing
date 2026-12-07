@@ -24,7 +24,9 @@ export interface SeoProps {
 }
 
 function buildTitle(title: string): string {
-  if (title.includes('· ForgeKit') || title.endsWith('ForgeKit')) return title
+  if (title.includes('· ForgeKit') || title.endsWith('ForgeKit') || title.startsWith('ForgeKit')) {
+    return title
+  }
   return `${title} · ForgeKit`
 }
 
@@ -34,7 +36,7 @@ export function Seo({
   path,
   noindex,
   ogImage = SITE_OG_IMAGE,
-  ogImageAlt = 'ForgeKit — open-source Storybook MCP tooling',
+  ogImageAlt = 'ForgeKit — UI kit, agent tooling, and MCP servers',
   jsonLd,
 }: SeoProps) {
   const canonical = absoluteUrl(path === '' ? '/' : path)
@@ -92,22 +94,23 @@ export const homeJsonLd: Record<string, unknown>[] = [
     name: 'ForgeKit',
     url: SITE_ORIGIN,
     description:
-      'Open-source ForgeKit tooling: Storybook MCP, Figma token MCP, and Nx/CLI plugins for design-system workflows.',
+      'Open-source ForgeKit stack: forgekit-ui component kit, agent harness and skills, and MCP servers for Storybook, Figma, and Radix.',
     sameAs: [
-      'https://github.com/the-single-gentlemans-club/storybook-mcp',
-      'https://www.npmjs.com/package/forgekit-storybook-mcp',
+      'https://ui.forgekit.cloud',
+      'https://github.com/effinrich/forgekit-ui',
+      'https://www.npmjs.com/package/forgekit-ui',
       'https://x.com/forgekitdev',
     ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
-    name: 'forgekit-storybook-mcp',
+    name: 'forgekit-ui',
     programmingLanguage: 'TypeScript',
     license: 'https://opensource.org/licenses/MIT',
-    codeRepository: 'https://github.com/the-single-gentlemans-club/storybook-mcp',
-    url: 'https://www.npmjs.com/package/forgekit-storybook-mcp',
+    codeRepository: 'https://github.com/effinrich/forgekit-ui',
+    url: 'https://ui.forgekit.cloud',
     description:
-      'Model Context Protocol server for Storybook story generation, tests, docs, sync, and Figma Code Connect.',
+      'React 19 component kit on Ark UI v5 and Panda CSS v2: 85 components, page blocks, themes, CLI, and MCP tooling.',
   },
 ]

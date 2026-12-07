@@ -3,22 +3,22 @@ import { Header, Footer, Logo } from '@forgekit-landing/ui'
 import { Seo } from '../../seo/Seo'
 import { siteNavLinks, siteFooterColumns, siteSocialLinksMeta } from '../../data/siteFooter'
 import { TwitterIcon, GitHubIcon, DiscordIcon } from '../../components/SocialIcons'
-
-const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
+import { openExternal } from '../../lib/externalNav'
+import { UI_KIT_DOCS } from '../../seo/site'
 
 export function About() {
   return (
     <Box bg="slate.950" minH="100vh">
       <Seo
         title="About"
-        description="ForgeKit is built by Rich Tillman — a frontend engineer working on design-system tooling and MCP servers that connect Figma to code."
+        description="ForgeKit is built by Rich Tillman — a frontend engineer working on the UI kit, agent tooling, and MCP servers that connect design systems to code."
         path="/about"
       />
       <Header
         links={siteNavLinks}
-        ctaText="Install on npm"
+        ctaText="Open forgekit-ui"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(UI_KIT_DOCS)
         }}
       />
 
@@ -43,10 +43,9 @@ export function About() {
               tiers, no license keys.
             </Text>
             <Text>
-              The broader ForgeKit idea is the same problem at monorepo scale: Nx, a shared UI library, Storybook,
-              and deployment patterns that stay wired together instead of drifting apart. That part is still
-              rolling out — see the <Link href="/roadmap" color="teal.300">roadmap</Link> for what&apos;s actually
-              shipped versus still in progress.
+              The broader ForgeKit stack is the same problem at product scale: a shipped UI kit (forgekit-ui),
+              agent harness and skills, and MCP servers. See the <Link href="/roadmap" color="teal.300">roadmap</Link> for
+              what&apos;s actually shipped versus still in progress.
             </Text>
           </VStack>
         </VStack>
@@ -54,7 +53,7 @@ export function About() {
 
       <Footer
         logo={<Logo size="md" />}
-        tagline="ForgeKit and forgekit-storybook-mcp — MIT open source. Figma to components, Storybook to truth."
+        tagline="ForgeKit — UI kit, agent tooling, MCP servers. MIT open source."
         columns={siteFooterColumns}
         socialLinks={[
           { icon: <TwitterIcon />, ...siteSocialLinksMeta[0] },

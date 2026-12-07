@@ -1,7 +1,4 @@
-import { SITE_ORIGIN } from '../seo/site'
-
-const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
-const GH_MCP = 'https://github.com/the-single-gentlemans-club/storybook-mcp'
+import { GH_UI, NPM_UI, SITE_ORIGIN, UI_KIT_DOCS, UI_KIT_STORYBOOK } from '../seo/site'
 
 export const siteNavLinks = [
   { label: 'Home', href: '/' },
@@ -24,8 +21,9 @@ export const siteFooterColumns = [
     links: [
       { label: 'Documentation', href: '/docs' },
       { label: 'Packages', href: '/packages' },
-      { label: 'Storybook MCP repo', href: GH_MCP },
-      { label: 'npm', href: NPM_MCP },
+      { label: 'forgekit-ui docs', href: UI_KIT_DOCS },
+      { label: 'Storybook', href: UI_KIT_STORYBOOK },
+      { label: 'npm', href: NPM_UI },
     ],
   },
   {
@@ -34,14 +32,14 @@ export const siteFooterColumns = [
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
       { label: 'X', href: 'https://x.com/forgekitdev' },
-      { label: 'GitHub', href: GH_MCP },
+      { label: 'GitHub', href: GH_UI },
     ],
   },
 ]
 
 export const siteSocialLinksMeta = [
   { href: 'https://x.com/forgekitdev', label: 'X' },
-  { href: GH_MCP, label: 'GitHub' },
+  { href: GH_UI, label: 'GitHub' },
   { href: 'https://discord.gg/jqt9EhYe', label: 'Discord' },
 ]
 

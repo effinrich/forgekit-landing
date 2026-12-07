@@ -18,16 +18,17 @@ import {
   Logo,
 } from '@forgekit-landing/ui'
 import { Seo, homeJsonLd } from '../../seo/Seo'
+import {
+  GH_UI,
+  NPM_UI,
+  UI_KIT_DOCS,
+  UI_KIT_STORYBOOK,
+} from '../../seo/site'
+import { openExternal } from '../../lib/externalNav'
 
-const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
-const GH_MCP = 'https://github.com/the-single-gentlemans-club/storybook-mcp'
-
-// Icons as simple SVG components
-const FigmaIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M5 5.5A3.5 3.5 0 018.5 2H12v7H8.5A3.5 3.5 0 015 5.5zM12 2h3.5a3.5 3.5 0 110 7H12V2z" />
-    <path d="M12 12.5a3.5 3.5 0 117 0 3.5 3.5 0 11-7 0z" />
-    <path d="M5 19.5A3.5 3.5 0 018.5 16H12v3.5a3.5 3.5 0 11-7 0zM5 12.5A3.5 3.5 0 018.5 9H12v7H8.5A3.5 3.5 0 015 12.5z" />
+const LayersIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
   </svg>
 )
 
@@ -38,29 +39,7 @@ const CodeIcon = () => (
   </svg>
 )
 
-const TestIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M9 11l3 3L22 4" />
-    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
-  </svg>
-)
-
-const StorybookIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M16.71.243l-.12 2.71a.18.18 0 00.29.15l1.06-.8.9.7a.18.18 0 00.28-.14L19 0l1.86-.07a.5.5 0 01.52.5v22.14a.5.5 0 01-.47.5l-15.13.67a.5.5 0 01-.53-.5V.5a.5.5 0 01.47-.5l11-.24zm-2.87 9.07c0 .47 2.67.24 3.03-.04 0-2.87-1.54-4.37-4.36-4.37-2.82 0-4.4 1.53-4.4 3.83 0 3.98 5.37 4.05 5.37 6.23 0 .62-.29 1-.96 1-.87 0-1.22-.47-1.18-2.07 0-.36-3.1-.48-3.2 0-.26 3.34 1.83 4.32 4.42 4.32 2.5 0 4.46-1.33 4.46-3.74 0-4.27-5.46-4.16-5.46-6.27 0-.85.57-1 1.01-1 .48 0 1.12.1 1.08 2.06z" />
-  </svg>
-)
-
-const RocketIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z" />
-    <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z" />
-    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-  </svg>
-)
-
-const SyncIcon = () => (
+const HarnessIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0118.8-4.3M22 12.5a10 10 0 01-18.8 4.2" />
   </svg>
@@ -68,7 +47,23 @@ const SyncIcon = () => (
 
 const McpIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+    <rect x="3" y="3" width="7" height="7" rx="1" />
+    <rect x="14" y="3" width="7" height="7" rx="1" />
+    <rect x="3" y="14" width="7" height="7" rx="1" />
+    <rect x="14" y="14" width="7" height="7" rx="1" />
+  </svg>
+)
+
+const ThemeIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </svg>
+)
+
+const StorybookIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M16.71.243l-.12 2.71a.18.18 0 00.29.15l1.06-.8.9.7a.18.18 0 00.28-.14L19 0l1.86-.07a.5.5 0 01.52.5v22.14a.5.5 0 01-.47.5l-15.13.67a.5.5 0 01-.53-.5V.5a.5.5 0 01.47-.5l11-.24zm-2.87 9.07c0 .47 2.67.24 3.03-.04 0-2.87-1.54-4.37-4.36-4.37-2.82 0-4.4 1.53-4.4 3.83 0 3.98 5.37 4.05 5.37 6.23 0 .62-.29 1-.96 1-.87 0-1.22-.47-1.18-2.07 0-.36-3.1-.48-3.2 0-.26 3.34 1.83 4.32 4.42 4.32 2.5 0 4.46-1.33 4.46-3.74 0-4.27-5.46-4.16-5.46-6.27 0-.85.57-1 1.01-1 .48 0 1.12.1 1.08 2.06z" />
   </svg>
 )
 
@@ -92,53 +87,48 @@ const DiscordIcon = () => (
 
 const features = [
   {
-    icon: <McpIcon />,
-    title: 'Model Context Protocol',
+    icon: <LayersIcon />,
+    title: 'ForgeKit UI',
     description:
-      'A real MCP server for Storybook: story generation, component analysis, validation, and tools your editor can call — the same ideas as the forgekit-storybook-mcp README.',
+      '85 Ark UI v5 + Panda CSS v2 components, 10 page blocks, dual Obsidian / Alabaster themes, and a CLI. Install forgekit-ui and browse the live kit.',
     accentColor: '#F65A1A',
   },
   {
-    icon: <StorybookIcon />,
-    title: 'Stories, tests, docs',
+    icon: <HarnessIcon />,
+    title: 'Agent harness',
     description:
-      'Auto-sync on startup, templates, Vitest and Playwright-oriented output, MDX docs, and Figma Code Connect — all MIT, no feature gates.',
+      '@forgekit.cloud/agent-harness runs an architect → implementer → QA loop with an exit-code gate, so agent work has a stop condition.',
     accentColor: '#FF7A38',
   },
   {
     icon: <CodeIcon />,
-    title: 'Framework-aware',
+    title: 'FSD skill',
     description:
-      'Auto-detects Chakra UI, shadcn/ui, Tamagui, and Gluestack UI. Any React project works; unrecognized setups get sensible vanilla defaults.',
+      'feature-sliced-design-skill gives Cursor, Claude Code, and Codex a closed gate, stop hook, and adopt CLI for FSD codebases.',
     accentColor: '#E04A0F',
   },
   {
-    icon: <FigmaIcon />,
-    title: 'Figma in the loop',
+    icon: <McpIcon />,
+    title: 'MCP servers',
     description:
-      'Connect designs to code with Code Connect and the broader ForgeKit story — from file to components without reinventing your design system.',
+      'Storybook, Figma tokens, and Radix — separate MCP packages your editor can call. Storybook MCP is one product in the line, not the whole brand.',
     accentColor: '#F65A1A',
   },
   {
-    icon: <SyncIcon />,
-    title: 'Live sync',
+    icon: <ThemeIcon />,
+    title: 'Tokens and Theme Builder',
     description:
-      'Watch component folders, debounced rescans, and periodic catch-up so your stories stay aligned as files change.',
+      'Live token editor on the kit site: neutrals, accent, radius, fonts. Export a Panda v2 preset, CSS variables, or DTCG JSON.',
     accentColor: '#FF7A38',
   },
   {
-    icon: <RocketIcon />,
-    title: 'ForgeKit + npm',
+    icon: <StorybookIcon />,
+    title: 'Storybook for the kit',
     description:
-      'ForgeKit is the Nx / app / UI / Storybook generator suite. The package is forgekit-storybook-mcp because @forgekit on npm was taken — fully standalone, install with npm.',
+      'Static Storybook for forgekit-ui ships next to the docs. Use it to inspect stories; use Storybook MCP when you want agents to write them.',
     accentColor: '#E04A0F',
   },
 ]
-
-const handleForgeKitWaitlist = () => {
-  window.location.href =
-    "mailto:forgekit@pm.me?subject=ForgeKit%20generator%20interest&body=Hi!%20I'm%20interested%20in%20news%20about%20the%20ForgeKit%20monorepo%20generator."
-}
 
 const footerColumns = [
   {
@@ -155,7 +145,8 @@ const footerColumns = [
     links: [
       { label: 'Documentation', href: '/docs' },
       { label: 'Packages', href: '/packages' },
-      { label: 'Storybook MCP repo', href: GH_MCP },
+      { label: 'forgekit-ui docs', href: UI_KIT_DOCS },
+      { label: 'Storybook', href: UI_KIT_STORYBOOK },
     ],
   },
   {
@@ -164,7 +155,7 @@ const footerColumns = [
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
       { label: 'X', href: 'https://x.com/forgekitdev' },
-      { label: 'GitHub', href: GH_MCP },
+      { label: 'GitHub', href: GH_UI },
     ],
   },
 ]
@@ -180,38 +171,36 @@ export function Home() {
   return (
     <Box bg="slate.950" minH="100vh">
       <Seo
-        title="ForgeKit · Storybook MCP (MIT)"
-        description="MIT open-source ForgeKit: forgekit-storybook-mcp MCP server for Storybook — stories, tests, docs, sync, Figma Code Connect. Packages include Figma token MCP, Nx plugin, and CLI."
+        title="ForgeKit · UI kit and agent tooling"
+        description="ForgeKit is the UI kit (forgekit-ui), agent harness and skills, and MCP servers — including Storybook MCP. MIT open source. Live kit at ui.forgekit.cloud."
         path="/"
         jsonLd={homeJsonLd}
       />
       <Header
         links={navLinks}
-        ctaText="Install on npm"
+        ctaText="Open forgekit-ui"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(UI_KIT_DOCS)
         }}
       />
       <Hero
-        badge="MIT · open source"
-        headline="ForgeKit and Storybook MCP, fully open source"
-        highlightedText="fully open source"
-        description="A Model Context Protocol (MCP) server for Storybook — story generation, tests, docs, sync, and Figma Code Connect. Published as forgekit-storybook-mcp (the @forgekit scope was taken on npm). Use it standalone or alongside ForgeKit when you scaffold the full monorepo."
-        primaryCta="Install on npm"
-        secondaryCta="Documentation"
+        headline="UI kit and agent tooling"
+        description="forgekit-ui is the React kit — Ark UI v5, Panda CSS v2, 85 components. Around it: an agent harness, FSD skill, and MCP servers. MIT open source."
+        primaryCta="Open forgekit-ui"
+        secondaryCta="Storybook"
         onPrimaryClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(UI_KIT_DOCS)
         }}
         onSecondaryClick={() => {
-          window.location.href = '/docs'
+          openExternal(UI_KIT_STORYBOOK)
         }}
       />
 
       <Features
-        badge="Why it exists"
-        headline="Everything you need to document components"
-        highlightedText="document components"
-        description="forgekit-storybook-mcp matches the README: one MIT package, full tool surface, no paywall."
+        badge="The stack"
+        headline="A UI kit, then the agent tools around it"
+        highlightedText="UI kit"
+        description="Install the kit first. Add harness, skills, and MCP servers when the workflow needs them."
         features={features}
       />
 
@@ -235,15 +224,13 @@ export function Home() {
                 color="white"
                 lineHeight="tight"
               >
-                Celebrate shipping:{' '}
-                <Text as="span" color="teal.400">
-                  npm install
-                </Text>{' '}
-                and go
+                Start with{' '}
+                <Text as="span" color="brand.400">
+                  forgekit-ui
+                </Text>
               </Heading>
               <Text color="gray.400" fontSize={{ base: 'md', md: 'lg' }}>
-                The Storybook MCP is MIT-licensed — stories, tests, templates, sync, and Code Connect for everyone.
-                Star the repo, file issues, and share what you build.
+                MIT-licensed kit, harness, skills, and MCP servers. Star the repos, file issues, and install from npm.
               </Text>
             </VStack>
 
@@ -254,29 +241,28 @@ export function Home() {
                 borderRadius="xl"
                 p={{ base: 6, md: 8 }}
                 bg="whiteAlpha.50"
-                _hover={{ borderColor: 'teal.500', transition: 'border-color 0.2s' }}
+                _hover={{ borderColor: 'brand.500', transition: 'border-color 0.2s' }}
               >
                 <VStack align="stretch" spacing={4}>
                   <Text fontWeight="700" color="white" fontSize="xl">
-                    forgekit-storybook-mcp
+                    forgekit-ui
                   </Text>
                   <Text color="gray.400">
-                    The package on npm. CLI commands forgekit-storybook-mcp and storybook-mcp — same README you know,
-                    zero license keys.
+                    Live docs, Theme Builder, and Storybook at ui.forgekit.cloud. Package on npm as forgekit-ui.
                   </Text>
                   <HStack spacing={3} flexWrap="wrap">
                     <Button
                       as={Link}
-                      href={NPM_MCP}
+                      href={UI_KIT_DOCS}
                       isExternal
-                      colorScheme="teal"
+                      colorScheme="orange"
                       size="md"
                     >
-                      npm package
+                      Live docs
                     </Button>
                     <Button
                       as={Link}
-                      href={GH_MCP}
+                      href={NPM_UI}
                       isExternal
                       variant="outline"
                       colorScheme="gray"
@@ -285,7 +271,7 @@ export function Home() {
                       _hover={{ bg: 'whiteAlpha.100' }}
                       size="md"
                     >
-                      Source on GitHub
+                      npm package
                     </Button>
                   </HStack>
                 </VStack>
@@ -300,14 +286,14 @@ export function Home() {
               >
                 <VStack align="stretch" spacing={4}>
                   <Text fontWeight="700" color="white" fontSize="xl">
-                    ForgeKit generator
+                    Agent tooling
                   </Text>
                   <Text color="gray.400">
-                    The broader ForgeKit vision: Nx monorepos, Figma-driven UI libraries, Storybook, and deployment
-                    patterns — rolling out over time. Want word on the generator? Say hello.
+                    Harness, FSD skill, spec-stack, and MCP servers (Storybook, Figma, Radix) — each its own package.
                   </Text>
                   <Button
-                    onClick={handleForgeKitWaitlist}
+                    as={Link}
+                    href="/packages"
                     variant="outline"
                     colorScheme="gray"
                     borderColor="whiteAlpha.300"
@@ -316,7 +302,7 @@ export function Home() {
                     size="md"
                     alignSelf="flex-start"
                   >
-                    Email the team
+                    Browse packages
                   </Button>
                 </VStack>
               </Box>
@@ -326,13 +312,13 @@ export function Home() {
       </Box>
 
       <CTA
-        headline="Ready to wire Storybook into your agent workflow?"
-        highlightedText="agent workflow"
-        description="Install from npm, add storybook-mcp.config.json, and connect the MCP in Cursor or Claude Desktop — same flow as the project README."
-        primaryCta="Install on npm"
+        headline="Install the kit, then wire agents to it"
+        highlightedText="the kit"
+        description="Open ui.forgekit.cloud for docs and Storybook, or install forgekit-ui from npm. The rest of the stack is on the packages page."
+        primaryCta="Open forgekit-ui"
         secondaryCta="Browse packages"
         onPrimaryClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(UI_KIT_DOCS)
         }}
         onSecondaryClick={() => {
           window.location.href = '/packages'
@@ -341,11 +327,11 @@ export function Home() {
 
       <Footer
         logo={<Logo size="md" />}
-        tagline="ForgeKit and forgekit-storybook-mcp — MIT open source. Figma to components, Storybook to truth."
+        tagline="ForgeKit — UI kit, agent tooling, MCP servers. MIT open source."
         columns={footerColumns}
         socialLinks={[
           { icon: <TwitterIcon />, href: 'https://x.com/forgekitdev', label: 'X' },
-          { icon: <GitHubIcon />, href: GH_MCP, label: 'GitHub' },
+          { icon: <GitHubIcon />, href: GH_UI, label: 'GitHub' },
           { icon: <DiscordIcon />, href: 'https://discord.gg/jqt9EhYe', label: 'Discord' },
         ]}
       />

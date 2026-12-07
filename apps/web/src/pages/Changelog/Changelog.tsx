@@ -1,6 +1,7 @@
 import { Box, Container, Heading, Link, Tag, Text, VStack } from '@chakra-ui/react'
 import { Header, Footer, Logo } from '@forgekit-landing/ui'
 import { Seo } from '../../seo/Seo'
+import { openExternal } from '../../lib/externalNav'
 import { siteNavLinks, siteFooterColumns, siteSocialLinksMeta } from '../../data/siteFooter'
 import { TwitterIcon, GitHubIcon, DiscordIcon } from '../../components/SocialIcons'
 
@@ -85,7 +86,7 @@ export function Changelog() {
         links={siteNavLinks}
         ctaText="Install on npm"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(NPM_MCP)
         }}
       />
 

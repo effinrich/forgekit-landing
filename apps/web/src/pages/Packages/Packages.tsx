@@ -12,12 +12,14 @@ import {
 } from '@chakra-ui/react'
 import { Header, Footer, Logo } from '@forgekit-landing/ui'
 import { Seo } from '../../seo/Seo'
+import { openExternal } from '../../lib/externalNav'
 import {
   FORGEKIT_PACKAGES,
+  type PackageDocTier,
   type PackageIntegration,
 } from '../../data/forgekitPackages'
 
-const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
+const NPM_UI = 'https://www.npmjs.com/package/forgekit-ui'
 const GH_MCP = 'https://github.com/the-single-gentlemans-club/storybook-mcp'
 
 const TwitterIcon = () => (
@@ -71,25 +73,39 @@ const footerColumns = [
   },
 ]
 
-function docTierBadge(tier: (typeof FORGEKIT_PACKAGES)[number]['docTier']) {
+function docTierBadge(tier: PackageDocTier) {
   switch (tier) {
     case 'mintlify-in-repo':
       return { label: 'Mintlify in repo', colorScheme: 'teal' as const }
     case 'readme':
-      return { label: 'README + roadmap', colorScheme: 'purple' as const }
-    default:
+      return { label: 'README + roadmap', colorScheme: 'orange' as const }
+    case 'readme-only':
       return { label: 'README-first', colorScheme: 'gray' as const }
+    default: {
+      const _exhaustive: never = tier
+      return _exhaustive
+    }
   }
 }
 
 function integrationBadge(integration: PackageIntegration) {
   switch (integration) {
+    case 'ui-kit':
+      return { label: 'Integration: UI kit', colorScheme: 'brand' as const }
+    case 'agent-harness':
+      return { label: 'Integration: Harness', colorScheme: 'orange' as const }
+    case 'agent-skill':
+      return { label: 'Integration: Skill', colorScheme: 'teal' as const }
     case 'mcp-server':
       return { label: 'Integration: MCP', colorScheme: 'cyan' as const }
     case 'nx-plugin':
-      return { label: 'Integration: Nx', colorScheme: 'orange' as const }
+      return { label: 'Integration: Nx', colorScheme: 'yellow' as const }
     case 'node-cli':
-      return { label: 'Integration: CLI', colorScheme: 'pink' as const }
+      return { label: 'Integration: CLI', colorScheme: 'gray' as const }
+    default: {
+      const _exhaustive: never = integration
+      return _exhaustive
+    }
   }
 }
 
@@ -98,14 +114,14 @@ export function Packages() {
     <Box bg="slate.950" minH="100vh">
       <Seo
         title="Packages — ForgeKit npm ecosystem"
-        description="forgekit-storybook-mcp, forgekit-figma-mcp, ForgeKit Nx Storybook plugin, and CLI plugin: MCP vs Nx vs CLI integrations, npm and GitHub links."
+        description="ForgeKit npm packages: forgekit-ui, agent harness, FSD skill, spec-stack, Storybook/Figma/Radix MCP, Figma Drift, Nx Storybook, and Oxc. UI kit, agent skills, MCP servers, and Nx plugins."
         path="/packages"
       />
       <Header
         links={navLinks}
-        ctaText="Install Storybook MCP"
+        ctaText="Install forgekit-ui"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(NPM_UI)
         }}
       />
 
@@ -125,9 +141,9 @@ export function Packages() {
               Packages on npm
             </Heading>
             <Text color="gray.400" fontSize="lg">
-              ForgeKit spans several installable packages. They are{' '}
-              <strong>not</strong> drop-in duplicates: Storybook MCP vs Figma token MCP solve different problems;
-              Nx plugin vs CLI plugin are different integration paths for similar automation goals.
+              ForgeKit is a family of installable packages — UI kit, agent skills, MCP servers, and Nx plugins.
+              They are <strong>not</strong> drop-in duplicates: pick the integration that matches your stack
+              (Ark UI kit vs MCP vs Nx plugin vs CLI).
             </Text>
           </VStack>
 
@@ -223,13 +239,13 @@ export function Packages() {
               <Text as="span" fontWeight="600" color="gray.300">
                 Repositories &amp; docs:
               </Text>{' '}
-              GitHub links target{' '}
+              GitHub links come from the npm registry when available. Flagship docs for{' '}
               <Text as="span" fontFamily="mono" fontSize="xs">
-                effinrich/forgekit-figma-mcp
+                forgekit-ui
               </Text>{' '}
-              (rename from <code>chakra-figma-mcp</code> per{' '}
-              <code>docs/REPO_CONSOLIDATION_AND_NAMING.md</code>). Update npm{' '}
-              <code>repository</code> after renaming. Storybook MCP documentation currently lives in the repository README.
+              and most packages live in each repository README. Storybook MCP still has the longest in-repo
+              guide. Older Figma MCP / Storybook generator packages are listed with publish-age notes so you
+              can tell what is current versus aging.
             </Text>
           </Box>
         </VStack>

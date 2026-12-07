@@ -3,6 +3,7 @@ import {
   Button,
   Container,
   Heading,
+  HStack,
   Link,
   Text,
   VStack,
@@ -10,10 +11,10 @@ import {
 import { Link as RouterLink } from 'react-router-dom'
 import { Header, Footer, Logo } from '@forgekit-landing/ui'
 import { Seo } from '../../seo/Seo'
-import { DOCS_STORYBOOK_MCP, SITE_ORIGIN } from '../../seo/site'
+import { openExternal } from '../../lib/externalNav'
+import { DOCS_STORYBOOK_MCP, GH_UI, NPM_UI, SITE_ORIGIN, UI_KIT_DOCS, UI_KIT_STORYBOOK } from '../../seo/site'
 import { FORGEKIT_PACKAGES } from '../../data/forgekitPackages'
-
-const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
+const FLAGSHIP_UI = FORGEKIT_PACKAGES.find(pkg => pkg.npmName === 'forgekit-ui')
 
 const TwitterIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -52,8 +53,9 @@ const footerColumns = [
   {
     title: 'Resources',
     links: [
-      { label: 'Storybook MCP repo', href: 'https://github.com/the-single-gentlemans-club/storybook-mcp' },
-      { label: 'npm', href: NPM_MCP },
+      { label: 'forgekit-ui docs', href: UI_KIT_DOCS },
+      { label: 'Storybook', href: UI_KIT_STORYBOOK },
+      { label: 'forgekit-ui on npm', href: NPM_UI },
     ],
   },
   {
@@ -70,14 +72,14 @@ export function Docs() {
     <Box bg="slate.950" minH="100vh">
       <Seo
         title="Documentation hub"
-        description="ForgeKit documentation: the Storybook MCP repository guide, npm packages, and links to GitHub. MIT open-source tools for Storybook, Figma, and Nx."
+        description="ForgeKit documentation hub: live forgekit-ui kit and Storybook, plus README guides for agent harness, FSD skill, MCP servers, and Nx plugins."
         path="/docs"
       />
       <Header
         links={navLinks}
-        ctaText="Install Storybook MCP"
+        ctaText="Open forgekit-ui"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(UI_KIT_DOCS)
         }}
       />
 
@@ -88,9 +90,50 @@ export function Docs() {
               Documentation
             </Heading>
             <Text color="gray.400" fontSize="lg">
-              ForgeKit splits docs by package. This site is the marketing home; the Storybook MCP guide lives in the repository README.
+              ForgeKit is the UI kit plus agent tooling. Live kit docs and Storybook live on ui.forgekit.cloud; other packages keep their working guides in repository READMEs.
             </Text>
           </VStack>
+
+          {FLAGSHIP_UI && (
+            <Box
+              borderWidth="1px"
+              borderColor="brand.600"
+              borderRadius="xl"
+              p={6}
+              bg="whiteAlpha.50"
+            >
+              <Heading as="h2" fontSize="lg" color="white" mb={3}>
+                ForgeKit UI
+              </Heading>
+              <Text color="gray.400" mb={4}>
+                Flagship Ark UI + Panda component kit: 85 components, Theme Builder, CLI, and MCP scaffolding. Live docs on ui.forgekit.cloud.
+              </Text>
+              <HStack spacing={3} flexWrap="wrap">
+                <Button
+                  as={Link}
+                  href={UI_KIT_DOCS}
+                  isExternal
+                  colorScheme="orange"
+                  size="md"
+                >
+                  Open live docs
+                </Button>
+                <Button
+                  as={Link}
+                  href={UI_KIT_STORYBOOK}
+                  isExternal
+                  variant="outline"
+                  colorScheme="gray"
+                  borderColor="whiteAlpha.300"
+                  color="white"
+                  _hover={{ bg: 'whiteAlpha.100' }}
+                  size="md"
+                >
+                  Storybook
+                </Button>
+              </HStack>
+            </Box>
+          )}
 
           <Box
             borderWidth="1px"
@@ -152,18 +195,18 @@ export function Docs() {
           </Box>
 
           <Text fontSize="sm" color="gray.500">
-            The repository README is the current guide for the package.
+            Each repository README is the current guide for that package. Older MCP and generator packages note publish age on the catalog page.
           </Text>
         </VStack>
       </Container>
 
       <Footer
         logo={<Logo size="md" />}
-        tagline="ForgeKit — documentation and open-source packages."
+        tagline="ForgeKit — UI kit docs, agent tooling, MCP servers."
         columns={footerColumns}
         socialLinks={[
           { icon: <TwitterIcon />, href: 'https://x.com/forgekitdev', label: 'X' },
-          { icon: <GitHubIcon />, href: 'https://github.com/the-single-gentlemans-club/storybook-mcp', label: 'GitHub' },
+          { icon: <GitHubIcon />, href: GH_UI, label: 'GitHub' },
           { icon: <DiscordIcon />, href: 'https://discord.gg/jqt9EhYe', label: 'Discord' },
         ]}
       />

@@ -97,18 +97,22 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
                   {column.title}
                 </Text>
                 <VStack align={{ base: 'center', md: 'start' }} spacing={3}>
-                  {column.links.map((link, linkIndex) => (
-                    <Link
-                      key={linkIndex}
-                      href={link.href}
-                      color="slate.500"
-                      fontSize="sm"
-                      _hover={{ color: 'white' }}
-                      transition="color 0.2s"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+                  {column.links.map((link, linkIndex) => {
+                    const external = /^https?:\/\//i.test(link.href)
+                    return (
+                      <Link
+                        key={linkIndex}
+                        href={link.href}
+                        isExternal={external}
+                        color="slate.500"
+                        fontSize="sm"
+                        _hover={{ color: 'white' }}
+                        transition="color 0.2s"
+                      >
+                        {link.label}
+                      </Link>
+                    )
+                  })}
                 </VStack>
               </VStack>
             ))}

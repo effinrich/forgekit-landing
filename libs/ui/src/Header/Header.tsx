@@ -31,7 +31,7 @@ export const Header = forwardRef<HTMLDivElement, HeaderProps>(
         left={0}
         right={0}
         zIndex={100}
-        bg="rgba(2, 6, 23, 0.8)"
+        bg="rgba(11, 11, 12, 0.85)"
         backdropFilter="blur(12px)"
         borderBottom="1px solid"
         borderColor="slate.800"
@@ -45,30 +45,34 @@ export const Header = forwardRef<HTMLDivElement, HeaderProps>(
 
             {/* Navigation */}
             <HStack spacing={2} display={{ base: 'none', md: 'flex' }}>
-              {links.map((link, index) => (
-                <Link
-                  key={index}
-                  href={link.href}
-                  color="slate.400"
-                  fontSize="sm"
-                  fontWeight="500"
-                  display="inline-flex"
-                  alignItems="center"
-                  minH="44px"
-                  px={3}
-                  _hover={{ color: 'white' }}
-                  _focusVisible={{
-                    color: 'white',
-                    outline: '2px solid',
-                    outlineColor: 'brand.400',
-                    outlineOffset: '2px',
-                  }}
-                  transitionProperty="color"
-                  transitionDuration="0.2s"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {links.map((link, index) => {
+                const external = /^https?:\/\//i.test(link.href)
+                return (
+                  <Link
+                    key={index}
+                    href={link.href}
+                    isExternal={external}
+                    color="slate.400"
+                    fontSize="sm"
+                    fontWeight="500"
+                    display="inline-flex"
+                    alignItems="center"
+                    minH="44px"
+                    px={3}
+                    _hover={{ color: 'white' }}
+                    _focusVisible={{
+                      color: 'white',
+                      outline: '2px solid',
+                      outlineColor: 'brand.400',
+                      outlineOffset: '2px',
+                    }}
+                    transitionProperty="color"
+                    transitionDuration="0.2s"
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
             </HStack>
 
             {/* CTA */}

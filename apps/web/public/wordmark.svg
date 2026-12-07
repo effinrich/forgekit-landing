@@ -1,24 +1,21 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80">
-  <!-- ForgeKit Full Wordmark v2 - with proper flame -->
-  
-  <!-- Logo mark - scaled down -->
-  <g transform="translate(5, 5) scale(0.38)">
-    <!-- Braces -->
-    <path d="M55 30 Q32 30 32 65 L32 90 Q32 100 18 100 Q32 100 32 110 L32 135 Q32 170 55 170" 
-          fill="none" stroke="#0f172a" stroke-width="11" stroke-linecap="round"/>
-    <path d="M145 30 Q168 30 168 65 L168 90 Q168 100 182 100 Q168 100 168 110 L168 135 Q168 170 145 170" 
-          fill="none" stroke="#0f172a" stroke-width="11" stroke-linecap="round"/>
-    
-    <!-- Flame layers -->
-    <path d="M100 55 Q108 70 115 85 Q125 105 120 120 Q118 135 100 145 Q82 135 80 120 Q75 105 85 85 Q92 70 100 55Z" fill="#ea580c"/>
-    <path d="M100 72 Q106 82 110 92 Q116 105 112 115 Q110 125 100 132 Q90 125 88 115 Q84 105 90 92 Q94 82 100 72Z" fill="#f97316"/>
-    <path d="M100 88 Q104 95 106 102 Q108 112 105 118 Q103 123 100 125 Q97 123 95 118 Q92 112 94 102 Q96 95 100 88Z" fill="#fbbf24"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none" role="img" aria-labelledby="wmTitle wmDesc">
+  <title id="wmTitle">ForgeKit</title>
+  <desc id="wmDesc">ForgeKit wordmark with isometric FK cube mark.</desc>
+  <g transform="translate(0,0)" shape-rendering="geometricPrecision">
+    <polygon points="32,30 58,17 58,45 32,58" fill="#131315"/>
+    <polygon points="6,17 32,30 32,58 6,45" fill="#1B1B1E"/>
+    <polygon points="32,4 58,17 32,30 6,17" fill="#2F2F34"/>
+    <polygon points="29.9,5 55.9,18 58,17 32,4" fill="#E04A0F"/>
+    <polygon points="6,17 32,4 34.1,5 8.1,18" fill="#FF7A38"/>
+    <polygon points="7.6,20.4 30.4,31.9 30.4,37.8 15.9,30.5 15.9,34.4 26.3,39.6 26.3,45.2 15.9,40 15.9,49.1 7.6,44.9" fill="#9A310E"/>
+    <polygon points="33,32.1 40.8,28.2 40.8,36.4 49.7,23.8 57,20.2 57,25.5 45,38.8 57,40.1 57,44.7 49.7,48.3 40.8,45.3 40.8,52.7 33,56.6" fill="#9A310E"/>
+    <polygon points="7.6,19.2 30.4,30.6 30.4,36.5 15.9,29.2 15.9,33.1 26.3,38.3 26.3,43.9 15.9,38.7 15.9,48.5 7.6,44.4" fill="#F65A1A"/>
+    <polygon points="33,30.9 40.8,27 40.8,35.1 49.7,22.6 57,18.9 57,24.2 45,37.5 57,38.8 57,44.1 49.7,47.8 40.8,44.1 40.8,52.2 33,56.1" fill="#E04A0F"/>
+    <polygon points="7.6,19.2 30.4,30.6 30.4,33.1 7.6,21.7" fill="#FF7A38"/>
+    <polygon points="33,30.9 40.8,27 40.8,29.5 33,33.4" fill="#F65A1A"/>
+    <line x1="32" y1="30" x2="32" y2="58" stroke="#0B0B0C" stroke-width="1.2" stroke-linecap="square"/>
   </g>
-  
-  <!-- Wordmark text -->
-  <text x="95" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="700" fill="#0f172a">
-    <tspan>Forge</tspan><tspan fill="#f97316">Kit</tspan>
+  <text x="80" y="42" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.02em" fill="#F2F2F3">
+    Forge<tspan fill="#F65A1A">Kit</tspan>
   </text>
-  
 </svg>

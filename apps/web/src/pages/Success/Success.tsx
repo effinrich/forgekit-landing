@@ -15,6 +15,7 @@ import {
 } from '@chakra-ui/react'
 import { Header, Footer, Logo } from '@forgekit-landing/ui'
 import { Seo } from '../../seo/Seo'
+import { openExternal } from '../../lib/externalNav'
 
 const NPM_MCP = 'https://www.npmjs.com/package/forgekit-storybook-mcp'
 const GH_MCP = 'https://github.com/the-single-gentlemans-club/storybook-mcp'
@@ -90,7 +91,7 @@ export function Success() {
         links={navLinks}
         ctaText="Install on npm"
         onCtaClick={() => {
-          window.location.href = NPM_MCP
+          openExternal(NPM_MCP)
         }}
       />
 
