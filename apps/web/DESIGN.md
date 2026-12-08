@@ -1,7 +1,8 @@
 ---
+# gstack: design-md-format=spec
 version: alpha
 name: Forge
-description: An industrial-grade dark design system where ember-orange ignition heats a graphite-black workspace, tuned for dense technical product surfaces.
+description: An industrial-grade dark design system where ember-orange ignition heats a graphite-black workspace, tuned for dense technical product surfaces and a brand-first marketing poster.
 theme: dark
 colors:
   primary: "#F65A1A"
@@ -195,7 +196,19 @@ components:
 
 ## Overview
 
-Forge is a dark, industrial product system. It reads like the spec book of a precision workshop: ink-black canvas, hairline borders, neo-grotesque display type, and a single ember accent reserved for action. The system is engineered for dense, technical product surfaces (dashboards, admin tools, developer interfaces) where the eye must scan and operate quickly.
+**Creative North Star:** Precision workshop — ember on graphite tooling you can trust. The first memory is industrial craft and heat, not a generic kit store.
+
+**Product context:** ForgeKit (forgekit.cloud) — open-source UI and tooling kits. Primary shipped surface today is a Persuade marketing SPA; the same tokens also serve Operate product surfaces (dashboards, admin, dense tools).
+
+**Mode per surface:** Marketing / landing = Persuade. App chrome, Storybook, admin = Operate. Long-form docs = Read.
+
+**Key characteristics:**
+- Brand is a hero-level signal on Persuade surfaces (wordmark/logo louder than the product sentence)
+- Ink canvas, hairline structure, single ember accent for action and focus
+- First viewport is one composition: brand, one claim, one CTA group, one dominant product visual
+- No equal icon-in-circle feature mosaics on marketing pages
+
+Forge is a dark, industrial product system. It reads like the spec book of a precision workshop: ink-black canvas, hairline borders, neo-grotesque display type, and a single ember accent reserved for action. Operate surfaces stay dense and scannable; Persuade surfaces use the same grammar as a brand poster.
 
 The visual contract is a contract of restraint. Ornament is replaced by typography and grid; color saturation is reserved for a single heat accent that marks every interactive surface. The system earns its presence through hairline structure and disciplined type, not through scattered labels, decorative numbering, or pseudo-technical metadata.
 
@@ -233,13 +246,20 @@ Display headlines combine Space Grotesk 700 with negative tracking and 1.05 line
 
 ## Layout
 
-The system uses a 24px gutter and a 1280px max-width container. Most surfaces are organized as a hairline grid: rectangular panels divided by 1px borders rather than by white space, which produces the workshop-spec density that defines Forge.
+The system uses a 24px gutter and a 1280px max-width container. Most Operate surfaces are organized as a hairline grid: rectangular panels divided by 1px borders rather than by white space, which produces the workshop-spec density that defines Forge.
+
+**Persuade / marketing layout (hybrid):**
+- First viewport is a poster, not a document: brand name at hero scale, one short supporting claim, one CTA group, one dominant product visual (logo or real product surface). Full-bleed atmosphere is allowed; inset hero media cards are not the default.
+- Brand test: if the first viewport could belong to another kit after removing the nav, branding is too weak.
+- Each section below the fold has one job, one headline, and usually one short supporting sentence. Do not run parallel "features" and "celebrate/shipping" sections that compete for the same explanation.
+- Do not use a symmetrical three-or-more icon-in-colored-circle feature grid on marketing pages. Prefer a product proof strip, asymmetric split, or a single visual panel with real claims.
+- Cards are allowed only when they contain a user interaction or a necessary bordered panel. Decorative card grids are not layout.
 
 Spacing scale tokens move on a 4px ramp through 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96px. Section vertical padding lands at 64px on desktop. Within panels, the standard padding is 24px; tight tables and meta rows drop to 12/16.
 
 Section heads lead with a Space Grotesk title and a hairline bottom border. They never carry a decorative numbered ID or a mono kicker above the heading, and they take at most one supporting subtitle, and only when it carries information the user actually needs.
 
-Component density is moderate-to-high. Form controls are 40px tall, buttons are 40/32/48 across sm/md/lg, table rows are 40px, and icon tiles are 44px. The toggle thumb travels 18px; the checkbox tick uses a hairline-thin SVG mask.
+Component density is moderate-to-high. Form controls are 40px tall, buttons are 40/32/48 across sm/md/lg, table rows are 40px, and icon tiles are 44px. The toggle thumb travels 18px; the checkbox tick uses a hairline-thin SVG mask. Icon tiles belong on Operate tool surfaces, not as the primary marketing feature pattern.
 
 ## Elevation & Depth
 
@@ -306,7 +326,7 @@ The supporting cast follows the same grammar.
 
 ### Icon library
 
-Forge uses **Tabler Icons** ([https://tabler.io/icons](https://tabler.io/icons), MIT license) exclusively. Tabler's precise, stroke-based outline icons match the hairline border language and the technical mood of the system. Generated previews render Tabler icons inside the `icon-tile` class — a 44px hairline-bordered square that hovers to Ember — for the signature icon-grid section, and at 20px inside buttons, table cells, and tabs. Use only official SVG markup copied from the Tabler source. Do not mix libraries and do not invent custom paths.
+Forge uses **Tabler Icons** ([https://tabler.io/icons](https://tabler.io/icons), MIT license) exclusively. Tabler's precise, stroke-based outline icons match the hairline border language and the technical mood of the system. On Operate surfaces, Tabler icons may sit inside the `icon-tile` class — a 44px hairline-bordered square that hovers to Ember — and at 20px inside buttons, table cells, and tabs. Use only official SVG markup copied from the Tabler source. Do not mix libraries and do not invent custom paths. On Persuade marketing pages, do not build the primary feature story from a grid of icon tiles or icons in colored circles.
 
 ## Do's and Don'ts
 
@@ -314,10 +334,12 @@ Forge uses **Tabler Icons** ([https://tabler.io/icons](https://tabler.io/icons),
 
 - Use Ember sparingly. One ember surface per visual group is the target: actions, focused inputs, the highlighted data column, the active tab underline.
 - Lead with the heading. Section heads carry a Space Grotesk title and, at most, one supporting subtitle that carries real information.
+- On marketing, lead with the brand. ForgeKit must be unmistakable in the first viewport.
 - Keep typography in three families only: Space Grotesk, Inter, JetBrains Mono. Use mono for real numeric data (IDs, timestamps, axis ticks, status pills wired to live state). Never use mono for body prose, decorative eyebrows, or pseudo-technical micro-labels.
 - Maintain hairline borders at 1px Filament. If you need more emphasis, switch background between Ink, Graphite, and Slate before changing the border weight.
 - Prefer flat depth. Reach for the floating shadow only on menus and popovers.
 - Let space breathe. Empty regions are quiet space, not slots to fill with metadata.
+- Give each Persuade section one job. Prefer a product proof strip over a feature mosaic.
 
 **Don't**
 
@@ -331,3 +353,19 @@ Forge uses **Tabler Icons** ([https://tabler.io/icons](https://tabler.io/icons),
 - Don't add drop shadows or gradients to cards, buttons, or inputs to fake depth. The system is intentionally flat.
 - Don't use em dashes in headings or body copy. Rewrite with commas, periods, or parentheses.
 - Don't widen the gutter or the section padding to make a page feel less dense. Density is the point; if a layout feels cramped, restructure the grid before loosening the spacing scale.
+- Don't ship a symmetrical icon-in-circle feature grid on the marketing site. That pattern reads as template SaaS and fights the workshop north star.
+- Don't let a long dual-product headline outrank the brand in the first viewport.
+
+## Motion
+
+- **Approach:** intentional
+- **Easing:** enter(ease-out) exit(ease-out) move(ease-in-out)
+- **Duration:** micro(50-100ms) short(150-250ms) medium(250-400ms) long(400-700ms)
+- **The one authored moment:** first-viewport brand/ember entrance (ForgeKit and the product visual rise into place; ember reads as ignition). Respect `prefers-reduced-motion` by disabling non-essential motion.
+- Hover, focus, and open/close transitions stay short and functional. No continuous glow, scroll-hijack, or motion that fills empty sections.
+
+## Decisions Log
+
+| Date | Decision | Rationale |
+|------|----------|-----------|
+| 2026-12-07 | Marketing application update via /design-consultation | Keep Forge tokens and type; enforce brand-first hero, one-job sections, no icon-circle mosaic, intentional first-viewport motion. Memorable thing: precision workshop, ember on graphite. Audit 2026-12-07 findings carried as application rules. |
